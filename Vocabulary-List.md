@@ -1,0 +1,1 @@
+Glossary list with the nouns (objects) and the verbs (actions) for the DSL.

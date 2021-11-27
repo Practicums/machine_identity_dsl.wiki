@@ -1,5 +1,6 @@
 - [Home](https://github.com/Practicums/machine_identity_dsl/wiki)
 - [Design and Methodology](https://github.com/Practicums/machine_identity_dsl/wiki/Design-and-Methodology)
+    - [Design Philosophy](https://github.com/Practicums/machine_identity_dsl/wiki/Design-and-Methodology#design-philosophy)
     - [Authorization vs Authentication](https://github.com/Practicums/machine_identity_dsl/wiki/Design-and-Methodology#authorization-vs-authentication)
 - [Scenario List](https://github.com/Practicums/machine_identity_dsl/wiki/Scenario-List#sample-scenario-list)
     - [Certificate Lifecycle Scenarios](https://github.com/Practicums/machine_identity_dsl/wiki/Scenario-List#certificates-lifecycle-scenarios)

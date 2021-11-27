@@ -134,72 +134,67 @@ User
 
 ## 5. Workload Identities: Role-Based Identity management
 
-Machine Identity: 
-IAM roles, Service Account based. Usually consist of Public ID and private key for Service Account/IAM roles.
-Service Accounts/IAM roles define service authorization. 
-Workload Identity follows the following pattern:
-Namespace @ Project ID.iam.serviceaccount.com
-Use Cases:
-I. Limit specific workload access to services
-ii. Control specific workload’s authorization to call certain API via account/role restriction.
-Iii. Provides least privilege for different pods by assigning roles from individual service accounts. 
+1. Machine Identity: 
+* IAM roles, Service Account based. Usually consist of Public ID and private key for Service Account/IAM roles.
+* Service Accounts/IAM roles define service authorization. 
+* Workload Identity follows the following pattern:
+* Namespace @ Project ID.iam.serviceaccount.com
 
-Lifecycle Management
-Account CRUD (Create, Read, Update, Delete) 
-Role CRUD (Create, Read, Update, Delete) 
-Service CRUD (Create, Read, Update, Delete)
-Depends on backend default or managed by backend servers.
-Scenarios
-Give XXX account to access XXX service.
-			- Given the account is XXX
-			- Find the matching XXX service from the service reservoir
-			- Add XXX service to account for access.
-		Keyword - Verb:
-			- Add
-			- Give
-		Keyword - Noun:
-	- Service
-	- Account
+2. Use Cases:
+* Limit specific workload access to services
+* Control specific workload’s authorization to call certain API via account/role restriction.
+* Provides least privilege for different pods by assigning roles from individual service accounts. 
+
+3. Lifecycle Management
+* Account CRUD (Create, Read, Update, Delete) 
+* Role CRUD (Create, Read, Update, Delete) 
+* Service CRUD (Create, Read, Update, Delete)
+* Depends on backend default or managed by backend servers.
+
+4. Scenarios
+> Give XXX account to access XXX service.
+>			- Given the account is XXX
+>			- Find the matching XXX service from the service reservoir
+>			- Add XXX service to account for access.
+> Keyword - Verb: Add, Give
+> Keyword - Noun: Service, Account
+
 Variants:
-Give XXX role under XXX account to use/access XXX service.
-Revoke/Remove XXX services from XXX role/accounts.
-In Comparison with Certificate Scenarios and Other Thoughts:
-Account/Role based insteading of Key/Token based. Constraints similar to certificates (e.g. lifespan) can be added. 
+> Give XXX role under XXX account to use/access XXX service.
+> Revoke/Remove XXX services from XXX role/accounts.
+
+5. In Comparison with Certificate Scenarios and Other Thoughts:
+* Account/Role based insteading of Key/Token based. Constraints similar to certificates (e.g. lifespan) can be added. 
 
 
 ## 6. TPM Hardware as the machine identity
 
-Machine Identities
-Endorsement Key, which is acting as the secure root of trust. It stays with the TPM and can be used to check the overall integrity of the module. 
-Storage Root key, which is the key that can be set when the ownership is changed.  
-Both EK and SRK hold a public and private key pair. The public key will be handed over to the device provisioning server during the registration process.
-Both private keys will be used to complete the authentication.  
-Use Cases
-Device Identity authentication and authorization
-Firmware updates control 
-Restrict access by applying full disk encryption  
-Private Key Management
-Grant Secure communication
-Lifecycle Management
-Changing the ownership of the TPM by changing the SRK
-Changing the EK will lead to an entire change of the TPM
-Manage the credentials (private keys, password) stored in the TPM
-Scenarios
-Access the service entity with TPM(EK, SRK)
-Given the service entity
-Given the EK
-Given the SRK
-Access the service entity
-			Keyword - Verb:
-Given
-Access
-			Keyword - Noun:
-Service entity
-EK
-SRK
-TPM
-In Comparison with Certificate Scenarios and Other Thoughts
-If we are using the TPM to store and manage the credentials such as private keys and password, it’s then essentially the same as the Certificate Management. If we are attesting the device identity based on the TPM itself, we are using EK and SRK to help us achieve our goal. 
+1. Machine Identities
+* Endorsement Key, which is acting as the secure root of trust. It stays with the TPM and can be used to check the overall integrity of the module. 
+* Storage Root key, which is the key that can be set when the ownership is changed.  
+* Both EK and SRK hold a public and private key pair. The public key will be handed over to the device provisioning server during the registration process.
+* Both private keys will be used to complete the authentication.  
+2. Use Cases
+* Device Identity authentication and authorization
+* Firmware updates control 
+* Restrict access by applying full disk encryption  
+* Private Key Management
+* Grant Secure communication
+3. Lifecycle Management
+* Changing the ownership of the TPM by changing the SRK
+* Changing the EK will lead to an entire change of the TPM
+* Manage the credentials (private keys, password) stored in the TPM
+4. Scenarios
+> Access the service entity with TPM(EK, SRK)
+> * Given the service entity
+> * Given the EK
+> * Given the SRK
+> * Access the service entity
+> Keyword - Verb: Given, Access
+> Keyword - Noun: Service entity, EK, SRK, TPM
+
+5. In Comparison with Certificate Scenarios and Other Thoughts
+* If we are using the TPM to store and manage the credentials such as private keys and password, it’s then essentially the same as the Certificate Management. If we are attesting the device identity based on the TPM itself, we are using EK and SRK to help us achieve our goal. 
 
 
 # Implementation Recommendation

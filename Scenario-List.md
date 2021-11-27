@@ -8,7 +8,6 @@
    * Then list the certificates
 
    Keywords - Verb: Expire, List
-
    Keywords - Noun: Certificate, Machine Identity
 
 2. Scenario: Expire certificates that have invalid CA X

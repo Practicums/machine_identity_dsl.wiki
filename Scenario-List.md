@@ -235,7 +235,7 @@ Cluster,
 
 # Certificate Authorization Scenarios
 
-1. Scenarios: Allow A to access B
+1. **Scenarios**: Allow A to access B
    * Given the service entity A and B
    * Allow traffic from A to B
 
@@ -245,7 +245,7 @@ Cluster,
    Keyword - Noun: 
 		Service Entity
 
-2. Scenarios: Deny A to access B
+2. **Scenarios**: Deny A to access B
    * Given the service entity A and B
    * Deny traffic from A to B
 

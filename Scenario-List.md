@@ -17,7 +17,7 @@
 
 ## Renewal
 
-1. Scenario: Renew certificates for a service entity 
+1. **Scenario**: Renew certificates for a service entity 
    * Given the service entity
    * Given the new certificate
    * Then renew the service entity with new certificate
@@ -25,7 +25,7 @@
    Keywords - Verb: Renew <br />
    Keywords - Noun: Service Entity, Certificates
 
-2. Scenario: List all certificates that have recently been renewed
+2. **Scenario**: List all certificates that have recently been renewed
    * Given the service entity
    * A list of certificates that have been renewed within a specific time period
 
@@ -34,7 +34,7 @@
 Service Entity,
 Certificates
 
-3. Scenario: Renew TLS certificates on all pods that are part of microservice M
+3. **Scenario**: Renew TLS certificates on all pods that are part of microservice M
    * Given the microservice M
    * Get all pods for microservice M
    * Check for certificates of each pod P from list that need renewal
@@ -51,7 +51,7 @@ Certificates
 
 ## Installation
 
-1. Scenario: Provision TLS certificates to all pods and services in namespace N
+1. **Scenario**: Provision TLS certificates to all pods and services in namespace N
    * Given a namespace N
    * For each service S in N
    * For each pod P in S
@@ -67,7 +67,7 @@ Pod,
 Service,
 TLS certificate
 	
-2. Scenario: Install a new certificate for newly created service entity
+2. **Scenario**: Install a new certificate for newly created service entity
    * Given the newly created workload identity is X
    * Install certificate for X workload
 
@@ -76,7 +76,7 @@ TLS certificate
    Keyword - Noun: 
 	Service Entity
 
-3. Scenario: List all identities of a specific domain where the certificates have finished the installation phase of the lifecycle.
+3. **Scenario**: List all identities of a specific domain where the certificates have finished the installation phase of the lifecycle.
    * Given the trust domain is X
    * If current phase of the identity is after installation
    * Then list it down
@@ -94,7 +94,7 @@ TLS certificate
 
 ## Phase
 
-1. Scenario: List the current phase of lifecycle that a service entity is in
+1. **Scenario**: List the current phase of lifecycle that a service entity is in
    * Given the service entity is X
    * List current phase of lifecycle
 
@@ -108,7 +108,7 @@ TLS certificate
 
 ## Ownership
 
-1. Scenario: List certificates owned by a specific domain
+1. **Scenario**: List certificates owned by a specific domain
    * Given the trust domain is X
    * Then list every certificate in the X trust domain
    
@@ -119,7 +119,7 @@ TLS certificate
 		Certificates,		
 Domain
 
-2. Scenario: List certificates issued by a specific CA
+2. **Scenario**: List certificates issued by a specific CA
    * Given the specific CA is X 
    * List all certificates issued by this CA 
    
@@ -131,7 +131,7 @@ Domain
 CA 
 
 
-3. Scenario: What is my identity/ am I? 
+3. **Scenario**: What is my identity/ am I? 
    * Given the pronoun 
    * Provide the current machine’s identity 
 
@@ -144,7 +144,7 @@ CA
 
 ## Issuance
 
-1. Scenario: List all certificates issued by CA X.
+1. **Scenario**: List all certificates issued by CA X.
    * Given a CA called X.
    * If a certificate is issued by X.
    * Then list it down
@@ -155,7 +155,7 @@ CA
 		Certificates,
 		CA
 
-2. Scenario: List all approved (trusted) CAs. 
+2. **Scenario**: List all approved (trusted) CAs. 
    * Given the list of CAs
    * If a CA is approved
    * Then list it down
@@ -165,7 +165,7 @@ CA
    Keywords - Noun:
 	CA, adjective: approved/trusted: CA is a certificate authority; it issues certificates to clients.
 
-3. Scenario: List all TLS certificates in clusters A, B, and C with a private issuer.
+3. **Scenario**: List all TLS certificates in clusters A, B, and C with a private issuer.
    * Given cluster A, cluster B, and cluster C
    * Given a private issuer
    * Get all TLS certificates 
@@ -179,7 +179,7 @@ CA
 
 ## Replacement
 
-1. Scenario: Resolve self-signed certificates for a service entity
+1. **Scenario**: Resolve self-signed certificates for a service entity
    * If certificate is self-signed
    * Remove the certificate for the service entity
    * Install legitimate certificates
@@ -191,7 +191,7 @@ CA
    Keyword - Noun:
 		Service entity
 
-2. Scenario: Resolve certificates issued by CA X from service entities
+2. **Scenario**: Resolve certificates issued by CA X from service entities
    * Given the CA X
    * Remove certificates issued by CA X
    * Install other legitimate certificates issued by CA that’s not X
@@ -204,7 +204,7 @@ CA
 		Service entity,
 		CA
 
-3. Scenario: Resolve (nonconforming) certificates for a service entity
+3. **Scenario**: Resolve (nonconforming) certificates for a service entity
    * Given the service entity
    * Any certificate
    * Remove the certificate for the service entity (or domain)
@@ -217,7 +217,7 @@ Install <br />
    Keyword - Noun:
 		Service entity
 
-4. Scenario: Replace all TLS certificates with Issuer A in cluster C with TLS certificates with Issuer B
+4. **Scenario**: Replace all TLS certificates with Issuer A in cluster C with TLS certificates with Issuer B
    * Given the Cluster C
    * Given the Issuer A
    * Given the Issuer B

@@ -1,9 +1,9 @@
-Machines have become a driving force in all industries by helping increase business productivity, and efficiency. For these machines to effectively work in a network, communication is necessary. Each machine needs to know who to talk to and what purpose they would solve. Cryptographic keys and digital certificates can be used to define these identities of the machines. These identities are used to establish trust, authenticate and securely communicate between machines. 
+Machines have become a driving force in all industries by helping increase business productivity, and efficiency. For these machines to effectively work in a network, communication is necessary. Each machine needs to know who to talk to and what purpose they would solve. Cryptographic keys and digital certificates can be used to define the identities of the machines. These identities are used to establish trust, authenticate, and securely communicate between machines. 
 
 With emerging security instruments such as mutual TLS and Service Mesh, the traditional ways for defining and monitoring the lifecycle and authentications are being questioned and challenged. In this project, we aim to solve this problem by building a human accessible language that would be used to define machine identity management lifecycle and authentication for different types of certificates, policies and environments.
 
 - [Introduction](https://github.com/Practicums/machine_identity_dsl/wiki)
-- [Design and Methodology](https://github.com/Practicums/machine_identity_dsl/wiki/Design-and-Methodology)
+- [Design and Methodology](https://github.com/Practicums/machine_identity_dsl/wiki/Design-Philosophy-and-Methodology)
     - [Design Philosophy](https://github.com/Practicums/machine_identity_dsl/wiki/Design-and-Methodology#design-philosophy)
     - [Authorization vs Authentication](https://github.com/Practicums/machine_identity_dsl/wiki/Design-and-Methodology#authorization-vs-authentication)
 - [Scenario List](https://github.com/Practicums/machine_identity_dsl/wiki/Scenario-List#sample-scenario-list)

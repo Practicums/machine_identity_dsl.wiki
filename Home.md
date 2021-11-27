@@ -5,7 +5,7 @@ With emerging security instruments such as mutual TLS and Service Mesh, the trad
 - [Introduction](https://github.com/Practicums/machine_identity_dsl/wiki)
 - [Design Philosophy and Methodology](https://github.com/Practicums/machine_identity_dsl/wiki/Design-Philosophy-and-Methodology)
     - [Design Philosophy](https://github.com/Practicums/machine_identity_dsl/wiki/Design-Philosophy-and-Methodology#design-philosophy)
-    - [Authorization vs Authentication](https://github.com/Practicums/machine_identity_dsl/wiki/Design-and-Methodology#authorization-vs-authentication)
+    - [Machine Identity types used by Authorization vs Authentication](https://github.com/Practicums/machine_identity_dsl/wiki/Design-Philosophy-and-Methodology#machine-identity-types-used-by-authorization-vs-authentication)
 - [Scenario List](https://github.com/Practicums/machine_identity_dsl/wiki/Scenario-List#sample-scenario-list)
     - [Certificate Lifecycle Scenarios](https://github.com/Practicums/machine_identity_dsl/wiki/Scenario-List#certificates-lifecycle-scenarios)
         - [Expiration](https://github.com/Practicums/machine_identity_dsl/wiki/Scenario-List#expiration)

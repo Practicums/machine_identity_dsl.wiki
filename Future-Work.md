@@ -26,106 +26,110 @@ The main ‘data’ being shared using the token.
 An encrypted signature signing the header + payload with the secret.
 If the signature does not verify the header and payload, the token is considered invalid.
 2. Use Cases:
-Stateless authentication.
-Cross origin resource sharing (CORS)
+* Stateless authentication.
+* Cross origin resource sharing (CORS)
 3. Lifecycle Management
-Depends on the backend implementation.
-Since these tokens are stateless and not stored on the server, lifecycle management varies on each implementation.
-4. Scenarios
-Verify the signature of token X with secret S.
-Given a JWT X
-Get the header, payload and  signature of X.
-Sign the header and payload with secret S and compare with the signature of X.
-If the signatures match, then the signature is verified.
-Else, the signature is invalid.
-			Keywords - Verbs:
-Verify
-Sign
-Get
-Compare
+* Depends on the backend implementation.
+* Since these tokens are stateless and not stored on the server, lifecycle management varies on each implementation.
+4. Scenarios: 
+> Verify the signature of token X with secret S.
+> * Given a JWT X
+> * Get the header, payload and  signature of X.
+> * Sign the header and payload with secret S and compare with the signature of X.
+> * If the signatures match, then the signature is verified.
+> * Else, the signature is invalid.
+
+> Keywords - Verbs:
+Verify, 
+Sign, 
+Get, 
+Compare <br/>
 Keywords - Nouns:
-Token 
-JWT
-Header
-Payload
-Signature
-Secret
-Verified signature
+Token, 
+JWT, 
+Header,
+Payload, 
+Signature, 
+Secret, 
+Verified signature, 
 Invalid signature
+
 5. In Comparison with Certificate Scenarios and Other Thoughts
-JWTs can be used for many things and aren’t limited to authentication like other types that we might discuss.
+* JWTs can be used for many things and aren’t limited to authentication like other types that we might discuss.
 
 
 ## 2. SSH
 
-Machine Identities (public-private key pairs)
-Host Keys
-Guarantee authenticity of server and create encrypted tunnel
-Authorized Keys
-Authorize session access
-Use Cases
-Securing privileged access
-Automating routine processes
-Controlling Cloud Access
-Securing DevOps (quick access to cloud containers)
-SSH Lifecycle Management
-Discovery
-Map Trust Relationships
-Identify and Remove Orphaned and Duplicate Keys
-SSH Management Policies
-Assign Key Ownership
-Control SSH Identities
-Control SSH configuration files
-Monitoring
-Scenarios:
-List SSH keys owned by user X
-Given a user identity of X
-Return SSH keys created by that user
-Keywords - Verb:
-List
-Own
-Keywords - Noun:
+1. Machine Identities (public-private key pairs)
+* Host Keys
+* Guarantee authenticity of server and create encrypted tunnel
+* Authorized Keys
+* Authorize session access
+2. Use Cases
+* Securing privileged access
+* Automating routine processes
+* Controlling Cloud Access
+* Securing DevOps (quick access to cloud containers)
+3. SSH Lifecycle Management
+* Discovery
+* Map Trust Relationships
+* Identify and Remove Orphaned and Duplicate Keys
+* SSH Management Policies
+* Assign Key Ownership
+* Control SSH Identities
+* Control SSH configuration files
+* Monitoring
+4. Scenarios:
+> List SSH keys owned by user X
+> * Given a user identity of X
+> * Return SSH keys created by that user
+
+> Keywords - Verb:
+List, 
+Own<br/>
+> Keywords - Noun:
 User
 
-In Comparison with Certificate Scenarios and Other Thoughts
-Generally, SSH scenarios are similar to certificate scenarios.  One key difference is the fact that SSH keys are not bound to a specific owner in a formal way like a certificate binds an identity or key to an owner.  Another main difference is that SSH keys don’t expire so correct rotation functionality that includes information about when an SSH key was created and how long it should be valid for is important in a DSL implementation.
+5. In Comparison with Certificate Scenarios and Other Thoughts
+* Generally, SSH scenarios are similar to certificate scenarios.  One key difference is the fact that SSH keys are not bound to a specific owner in a formal way like a certificate binds an identity or key to an owner.  Another main difference is that SSH keys don’t expire so correct rotation functionality that includes information about when an SSH key was created and how long it should be valid for is important in a DSL implementation.
 
 
 ## 3. SSH Certificates
 
-SSH certificate scenarios are very closely linked to the certificate scenarios mentioned above.  SSH certificates are variants of X.509 certificates where SSH keys are attached to a signed certificate.
+* SSH certificate scenarios are very closely linked to the certificate scenarios mentioned above.  SSH certificates are variants of X.509 certificates where SSH keys are attached to a signed certificate.
 
 ## 4. Defining Machines On Cloud
 
-Machine Identities
-Machine type (required) - VM, EBS Volume/Snapshot, Instance, Compute Engine
-Platform type (required) - AWS, GCP, Microsoft Azure
-Instance ID (required) - could be AMI ID, instance ID, EBS volume ID, or EBS snapshot ID
-Project ID 
-Zone - Availability zone of the machine
-Name
-Use Cases:
-Creation of instances
-Autoscaling of instances
-Lifecycle Management
-Creation
-Running
-Pause
-Update Specs
-Terminated
-Scenarios
-List details on running instances
-Given a platform
-Get all running instances/VM with the predefined credentials
-List all details of the instances
-List the status of an instance with ID X
-Given a platform A and Instance ID X 
-List the status of the machine
-		List the instances related to an autoscaling group
-Given the platform X and autoscaling group Y
-Get the instances associated with the autoscaling group
-List all instance IDs
-In Comparison with Certificate Scenarios and Other Thoughts
+1. Machine Identities
+* Machine type (required) - VM, EBS Volume/Snapshot, Instance, Compute Engine
+* Platform type (required) - AWS, GCP, Microsoft Azure
+* Instance ID (required) - could be AMI ID, instance ID, EBS volume ID, or EBS snapshot ID
+* Project ID 
+* Zone - Availability zone of the machine
+* Name
+2. Use Cases:
+* Creation of instances
+* Autoscaling of instances
+3. Lifecycle Management
+* Creation
+* Running
+* Pause
+* Update Specifications
+* Terminated
+4. Scenarios
+> List details on running instances
+> * Given a platform
+> * Get all running instances/VM with the predefined credentials
+> * List all details of the instances
+
+> List the status of an instance with ID X
+> * Given a platform A and Instance ID X 
+> * List the status of the machine
+
+> List the instances related to an autoscaling group
+> * Given the platform X and autoscaling group Y
+> * Get the instances associated with the autoscaling group
+> * List all instance IDs
 
 
 ## 5. Workload Identities: Role-Based Identity management

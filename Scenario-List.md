@@ -1,4 +1,4 @@
-# Certificates Lifecycle Scenarios
+# Certificate Lifecycle Scenarios
 ## Expiration
 ## Renewal
 ## Installation
@@ -7,4 +7,4 @@
 ## Issuance
 ## Replacement
 
-# Authorization
+# Certificate Authorization Scenarios

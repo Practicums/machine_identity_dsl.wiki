@@ -7,10 +7,9 @@
    * If the machine identities expire in X days
    * Then list the certificates
 
-   Keywords - Verb: Expire
-		    List
-   Keywords - Noun: Certificate
-	            Machine Identity
+   Keywords - Verb: Expire, List
+
+   Keywords - Noun: Certificate, Machine Identity
 
 2. Scenario: Expire certificates that have invalid CA X
    * Given the CA of a certificate is X
@@ -23,10 +22,12 @@
    * Given the service entity
    * Given the new certificate
    * Then renew the service entity with new certificate
-Keywords - Verb:
+
+   Keywords - Verb:
 	Renew
+
 Keywords - Noun:
-Service Entity
+Service Entity,
 Certificates
 
 2. Scenario: List all certificates that have recently been renewed

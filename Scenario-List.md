@@ -1,5 +1,3 @@
-Sample Scenario List
-
 # Certificates Lifecycle Scenarios
 ## Expiration
 ## Renewal

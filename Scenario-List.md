@@ -3,17 +3,22 @@
 
 
 1. **Scenario**: List certificates that are due to expire
-   * Given the date is 10/28/21
+   * Given the date is MM/DD/YY
    * If the machine identities expire in X days
    * Then list the certificates
 
-   Keywords - Verb: Expire, List <br/>
-   Keywords - Noun: Certificate, Machine Identity
+   **Keywords**: 
+   * **Verb**: Expire, List <br/>
+   * **Noun**: Certificate, Machine Identity
 
 2. **Scenario**: Expire certificates that have invalid CA X
    * Given the CA of a certificate is X
    * If phase of the certificate is not Expired
    * Update the lifecycle phase to Expired
+
+   **Keywords**: 
+   * **Verb**: List <br/>
+   * **Noun**: Certificate, CA, lifecycle
 
 ## Renewal
 
@@ -22,17 +27,17 @@
    * Given the new certificate
    * Then renew the service entity with new certificate
 
-   Keywords - Verb: Renew <br />
-   Keywords - Noun: Service Entity, Certificates
+   **Keywords**:
+   * **Verb**: Renew <br />
+   * **Noun**: Service Entity, Certificates
 
 2. **Scenario**: List all certificates that have recently been renewed
    * Given the service entity
    * A list of certificates that have been renewed within a specific time period
 
-   Keywords - Verb: Renew <br />
-   Keywords - Noun: 
-Service Entity,
-Certificates
+   **Keywords**: 
+   * **Verb**: Renew <br />
+   * **Noun**: Service Entity, Certificates
 
 3. **Scenario**: Renew TLS certificates on all pods that are part of microservice M
    * Given the microservice M
@@ -40,11 +45,12 @@ Certificates
    * Check for certificates of each pod P from list that need renewal
    * Renew the TLS certificate of pod P
 
-   Keywords - Verb:
+   **Keywords**: 
+   * **Verb**:
 	Renew,
 	Check,
 	Get <br />
-   Keywords - Noun:
+   * **Noun**:
 	Microservice,
 	Pod, TLS Certificate
 
@@ -58,10 +64,11 @@ Certificates
    * Provide a TLS certificate to P
    * Provide a TLS certificate to S
 
-   Keyword - Verb:
+   **Keywords**: 
+   * **Verb**:
 Provide,
 Provision <br />
-   Keyword - Noun:
+   * **Noun**:
 Namespace,
 Pod,
 Service,
@@ -71,9 +78,10 @@ TLS certificate
    * Given the newly created workload identity is X
    * Install certificate for X workload
 
-   Keyword - Verb:
+   **Keywords**: 
+   * **Verb**:
 	Install <br />
-   Keyword - Noun: 
+   * **Noun**: 
 	Service Entity
 
 3. **Scenario**: List all identities of a specific domain where the certificates have finished the installation phase of the lifecycle.
@@ -81,10 +89,11 @@ TLS certificate
    * If current phase of the identity is after installation
    * Then list it down
 
-   Keyword - Verb:
+   **Keywords**:
+   * **Verb**:
 		List,
 		Finish <br />
-   Keyword - Noun:
+   * **Noun**:
 		Certificate,
 		Domain,
 		Identity,
@@ -98,9 +107,10 @@ TLS certificate
    * Given the service entity is X
    * List current phase of lifecycle
 
-   Keyword - Verb:
+   **Keywords**: 
+   * **Verb**:
 		List <br />
-   Keyword - Noun:
+   * **Noun**:
 		Certificate,
 		Service entity,
 		Phase,
@@ -112,10 +122,11 @@ TLS certificate
    * Given the trust domain is X
    * Then list every certificate in the X trust domain
    
-   Keywords - Verb:
+   **Keywords**: 
+   * **Verb**:
 		Owned,
 		List <br />
-   Keywords - Noun:
+   * **Noun**:
 		Certificates,		
 Domain
 
@@ -123,10 +134,11 @@ Domain
    * Given the specific CA is X 
    * List all certificates issued by this CA 
    
-   Keywords - Verb:
+   **Keywords**: 
+   * **Verb**:
 		Issued,
 		List <br />
-   Keywords - Noun:
+   * **Noun**:
 		Certificates,		
 CA 
 
@@ -135,11 +147,12 @@ CA
    * Given the pronoun 
    * Provide the current machine’s identity 
 
-   Keywords - Verb:
+   **Keywords**: 
+   * **Verb**:
 		Be/is/was/am/are…... <br />
-   Keywords - Noun:
+   * **Noun**:
 		Identity <br />		
-   Keywords - Pronoun:
+   * **Pronoun**:
 	I 
 
 ## Issuance
@@ -149,9 +162,10 @@ CA
    * If a certificate is issued by X.
    * Then list it down
 
-   Keywords - Verbs:
+   **Keywords**: 
+   * **Verbs**:
 		List <br />
-   Keywords - Noun:
+   * **Noun**:
 		Certificates,
 		CA
 
@@ -160,9 +174,10 @@ CA
    * If a CA is approved
    * Then list it down
 
-   Keywords - Verb:
+   **Keywords**: 
+   * **Verb**:
 	List <br />
-   Keywords - Noun:
+   * **Noun**:
 	CA, adjective: approved/trusted: CA is a certificate authority; it issues certificates to clients.
 
 3. **Scenario**: List all TLS certificates in clusters A, B, and C with a private issuer.
@@ -170,9 +185,10 @@ CA
    * Given a private issuer
    * Get all TLS certificates 
 
-   Keywords - Verb:
+   **Keywords**: 
+   * **Verb**:
 		List <br />
-   Keywords - Noun:
+   * **Noun**:
 		TLS Certificate, 
 		Cluster, 
 		Private CA
@@ -184,11 +200,12 @@ CA
    * Remove the certificate for the service entity
    * Install legitimate certificates
 
-   Keyword - Verb:
+   **Keywords**: 
+   * **Verb**:
 		Resolve, 
 		Remove,
 		Install <br />
-   Keyword - Noun:
+   * **Noun**:
 		Service entity
 
 2. **Scenario**: Resolve certificates issued by CA X from service entities
@@ -196,11 +213,12 @@ CA
    * Remove certificates issued by CA X
    * Install other legitimate certificates issued by CA that’s not X
 
-   Keyword - Verb: 
+   **Keywords**: 
+   * **Verb**: 
 		Resolve,
 		Remove,
 		Install <br />
-   Keyword - Noun:
+   * **Noun**:
 		Service entity,
 		CA
 
@@ -210,11 +228,12 @@ CA
    * Remove the certificate for the service entity (or domain)
    * Install conforming certificates 
 
-   Keyword - Verb:
+   **Keywords**:
+   * **Verb**:
 		Resolve,
 Remove,
 Install <br />
-   Keyword - Noun:
+   * **Noun**:
 		Service entity
 
 4. **Scenario**: Replace all TLS certificates with Issuer A in cluster C with TLS certificates with Issuer B
@@ -224,14 +243,15 @@ Install <br />
    * Remove TLS certificates with Issuer A in Cluster C
    * Install TLS certificates with Issuer B in Cluster C
 
-   Keyword - Noun:
-		Issuer, 
-Cluster,
-		Certificates <br />
-   Keyword - Verb:
+   **Keywords** 
+   * **Verb**:
 		Replace, 
 		Remove, 
-		Install
+		Install <br />
+   * **Noun**:
+		Issuer, 
+Cluster,
+		Certificates 
 
 # Certificate Authorization Scenarios
 
@@ -239,18 +259,20 @@ Cluster,
    * Given the service entity A and B
    * Allow traffic from A to B
 
-   Keyword - Verb: 
+   **Keywords**: 
+   * **Verb**: 
 	Allow,
 		Access <br />
-   Keyword - Noun: 
+   * **Noun**: 
 		Service Entity
 
 2. **Scenarios**: Deny A to access B
    * Given the service entity A and B
    * Deny traffic from A to B
 
-   Keyword - Verb:
+   **Keywords**: 
+   * **Verb**:
 		Deny,
 		Access <br />
-   Keyword - Noun:
+   * **Noun**:
 		Service Entity 

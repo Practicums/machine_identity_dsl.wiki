@@ -207,3 +207,5 @@ Another important consideration and value proposition is the level of extensibil
 ## Recommended Research Areas
 
 # References 
+1. [Device provisioning: Identity attestation with TPM](https://azure.microsoft.com/en-us/blog/device-provisioning-identity-attestation-with-tpm/)
+2.

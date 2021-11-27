@@ -24,7 +24,7 @@
         - [Introduction](https://github.com/Practicums/machine_identity_dsl/wiki/Future-Work#introduction)
         1. [JWT Tokens](https://github.com/Practicums/machine_identity_dsl/wiki/Future-Work#1-jwt-tokens)
         2. [SSH](https://github.com/Practicums/machine_identity_dsl/wiki/Future-Work#2-ssh)
-        3. [SSH Cerficates](https://github.com/Practicums/machine_identity_dsl/wiki/Future-Work#3-ssh-certificates)
+        3. [SSH Certificates](https://github.com/Practicums/machine_identity_dsl/wiki/Future-Work#3-ssh-certificates)
         4. [Defining Machines On Cloud](https://github.com/Practicums/machine_identity_dsl/wiki/Future-Work#4-defining-machines-on-cloud)
         5. [Workload Identities: Role-Based Identity management](https://github.com/Practicums/machine_identity_dsl/wiki/Future-Work#5-workload-identities-role-based-identity-management)
         6. [TPM Hardware as the machine identity](https://github.com/Practicums/machine_identity_dsl/wiki/Future-Work#6-tpm-hardware-as-the-machine-identity)

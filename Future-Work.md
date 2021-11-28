@@ -96,7 +96,7 @@ User
 
 ## 3. SSH Certificates
 
-* SSH certificate scenarios are very closely linked to the certificate scenarios mentioned above.  SSH certificates are variants of X.509 certificates where SSH keys are attached to a signed certificate.
+* SSH certificate scenarios are very closely linked to the certificate scenarios mentioned in the Scenario List section.  SSH certificates are variants of X.509 certificates where SSH keys are attached to a signed certificate.
 
 ## 4. Defining Machines On Cloud
 

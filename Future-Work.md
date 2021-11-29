@@ -5,7 +5,7 @@
 In this project, we researched a couple of the most common machine identities in use and categorized them into two types. Namely, token/key based machine identities and account/role based identities. We compiled these common attributes into a list that can be specified for custom machine identity types as well as industry standard identity types.
 Below are the diagrams explaining our categorization, machine identity attributes and design for an expandable, user definable machine identity object.
 
-![Machine Identity Attributes by Use Cases](https://github.com/Practicums/machine_identity_dsl/blob/main/diagrams/Machine%20Identity%20By%20Use%20Cases.png)
+![Authorization vs Authentication](https://github.com/Practicums/machine_identity_dsl/blob/main/diagrams/Machine%20Identities%20by%20Authorization%20vs%20Authentication.png)
 
 Description: The diagram above is a hierarchical structure of machine identity types and their attributes.  It breaks down different machine identity types into more granular entities as you go down the structure of the diagram.  Knowing the different attributes associated with each machine identity is useful in understanding the functionality that a DSL would need to have in order to cover the lifecycle management of that machine identity.
 

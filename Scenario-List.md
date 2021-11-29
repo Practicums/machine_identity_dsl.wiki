@@ -22,7 +22,9 @@
    * **Verb**:
    List <br />
    * **Noun**:
-   CA, adjective: approved/trusted: CA is a certificate authority; it issues certificates to clients.
+   CA, 
+   * **adjective**:
+   approved/trusted: CA is a certificate authority; it issues certificates to clients.
 
 3. **Scenario**: List all TLS certificates in clusters A, B, and C with a private issuer.
    * Given cluster A, cluster B, and cluster C

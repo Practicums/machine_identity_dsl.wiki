@@ -26,13 +26,14 @@
    * **adjective**:
    approved/trusted
 
-3. **Scenario**: List all TLS certificates in clusters A, B, and C with a private issuer.
+3. **Scenario**: List all TLS certificates in clusters A, B, and C with a private CA.
    * Given cluster A, cluster B, and cluster C
-   * Given a private issuer
+   * Given a private CA
    * Get all TLS certificates 
 
    **Keywords**: 
    * **Verb**:
+      Get,
       List <br />
    * **Noun**:
       TLS Certificate, 
@@ -54,10 +55,10 @@
 2. **Scenario**: Expire certificates that have invalid CA X
    * Given the CA of a certificate is X
    * If phase of the certificate is not Expired
-   * Update the lifecycle phase to Expired
+   * Renew the lifecycle phase to Expired
 
    **Keywords**: 
-   * **Verb**: List <br/>
+   * **Verb**: renew <br/>
    * **Noun**: Certificate, CA, lifecycle
 
 ## Renewal
@@ -122,7 +123,8 @@ TLS certificate
    * **Verb**:
 	Install <br />
    * **Noun**: 
-	Service Entity
+	Service Entity，
+   workload
 
 3. **Scenario**: List all identities of a specific domain where the certificates have finished the installation phase of the lifecycle.
    * Given the trust domain is X
@@ -174,7 +176,7 @@ TLS certificate
 3. **Scenario**: Resolve (Non-conforming) certificates for a service entity
    * Given the service entity
    * Any certificate
-   * Remove the certificate for the service entity (or domain)
+   * Remove the certificate for the service entity
    * Install conforming certificates 
 
    **Keywords**:

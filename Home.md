@@ -2,7 +2,7 @@ Machines have become a driving force in all industries by helping increase busin
 
 With emerging security instruments such as mutual TLS and Service Mesh, the traditional ways for defining and monitoring the lifecycle and authentications are being questioned and challenged. In this project, we aim to solve this problem by building a human accessible language that would be used to define machine identity management lifecycle and authentication for different types of certificates, policies and environments.
 
-- [Introduction](https://github.com/Practicums/machine_identity_dsl/wiki)
+- [Home](https://github.com/Practicums/machine_identity_dsl/wiki)
 - [Design Philosophy and Methodology](https://github.com/Practicums/machine_identity_dsl/wiki/Design-Philosophy-and-Methodology)
     - [Design Philosophy](https://github.com/Practicums/machine_identity_dsl/wiki/Design-Philosophy-and-Methodology#design-philosophy)
     - [Machine Identity types used by Authorization vs Authentication](https://github.com/Practicums/machine_identity_dsl/wiki/Design-Philosophy-and-Methodology#machine-identity-types-used-by-authorization-vs-authentication)

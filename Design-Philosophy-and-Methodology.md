@@ -13,3 +13,6 @@ In this diagram, attributes that can be used to define custom machine identity t
 
 # Methodology
 We propose a design for the domain-specific language by defining keywords and generating possible use case scenarios. We iterate over the process to refine the language. This document includes a description of the keywords of the language with synonyms that could be used in their stead. We have also included example scenarios that contain subqueries that will make up the end result.
+
+![Methodology](https://github.com/Practicums/machine_identity_dsl/blob/main/diagrams/Methodology.png)
+

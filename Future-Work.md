@@ -153,18 +153,18 @@ User
 
 4. Scenarios
 > Give XXX account to access XXX service.
->			- Given the account is XXX
->			- Find the matching XXX service from the service reservoir
->			- Add XXX service to account for access.
+> * Given the account is XXX
+> * Find the matching XXX service from the service reservoir
+> * Add XXX service to account for access.
 > Keyword - Verb: Add, Give
 > Keyword - Noun: Service, Account
 
 Variants:
-> Give XXX role under XXX account to use/access XXX service.
+> Give XXX role under XXX account to use/access XXX service.<br/>
 > Revoke/Remove XXX services from XXX role/accounts.
 
 5. In Comparison with Certificate Scenarios and Other Thoughts:
-* Account/Role based insteading of Key/Token based. Constraints similar to certificates (e.g. lifespan) can be added. 
+* Account/Role based instead of Key/Token based. Constraints similar to certificates (e.g. lifespan) can be added. 
 
 
 ## 6. TPM Hardware as the machine identity

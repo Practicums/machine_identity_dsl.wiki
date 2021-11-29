@@ -153,7 +153,8 @@ TLS certificate
       Remove,
       Install <br />
    * **Noun**:
-      Service entity
+      Service entity,
+      Certificates
 
 2. **Scenario**: Resolve certificates issued by CA X from service entities
    * Given the CA X
@@ -167,7 +168,8 @@ TLS certificate
       Install <br />
    * **Noun**:
       Service entity,
-      CA
+      CA,
+      Certificates
 
 3. **Scenario**: Resolve (Non-conforming) certificates for a service entity
    * Given the service entity
@@ -181,7 +183,8 @@ TLS certificate
 Remove,
 Install <br />
    * **Noun**:
-      Service entity
+      Service entity,
+      Certificates
 
 4. **Scenario**: Replace all TLS certificates with Issuer A in cluster C with TLS certificates with Issuer B
    * Given the Cluster C
@@ -210,7 +213,6 @@ Cluster,
    * **Verb**:
 		List <br />
    * **Noun**:
-		Certificate,
 		Service entity,
 		Phase,
 		Lifecycle

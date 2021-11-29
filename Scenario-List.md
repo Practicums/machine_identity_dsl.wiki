@@ -1,4 +1,42 @@
 # Certificate Lifecycle Scenarios
+## Issuance
+
+1. **Scenario**: List all certificates issued by CA X.
+   * Given a CA called X.
+   * If a certificate is issued by X.
+   * Then list it down
+
+   **Keywords**: 
+   * **Verbs**:
+      List <br />
+   * **Noun**:
+      Certificates,
+      CA
+
+2. **Scenario**: List all approved (trusted) CAs. 
+   * Given the list of CAs
+   * If a CA is approved
+   * Then list it down
+
+   **Keywords**: 
+   * **Verb**:
+   List <br />
+   * **Noun**:
+   CA, adjective: approved/trusted: CA is a certificate authority; it issues certificates to clients.
+
+3. **Scenario**: List all TLS certificates in clusters A, B, and C with a private issuer.
+   * Given cluster A, cluster B, and cluster C
+   * Given a private issuer
+   * Get all TLS certificates 
+
+   **Keywords**: 
+   * **Verb**:
+      List <br />
+   * **Noun**:
+      TLS Certificate, 
+      Cluster, 
+      Private CA
+
 ## Expiration
 
 
@@ -100,7 +138,66 @@ TLS certificate
 		Phase,
 		Lifecycle
 
+## Replacement
 
+1. **Scenario**: Resolve self-signed certificates for a service entity
+   * If certificate is self-signed
+   * Remove the certificate for the service entity
+   * Install legitimate certificates
+
+   **Keywords**: 
+   * **Verb**:
+      Resolve, 
+      Remove,
+      Install <br />
+   * **Noun**:
+      Service entity
+
+2. **Scenario**: Resolve certificates issued by CA X from service entities
+   * Given the CA X
+   * Remove certificates issued by CA X
+   * Install other legitimate certificates issued by CA that’s not X
+
+   **Keywords**: 
+   * **Verb**: 
+      Resolve,
+      Remove,
+      Install <br />
+   * **Noun**:
+      Service entity,
+      CA
+
+3. **Scenario**: Resolve (nonconforming) certificates for a service entity
+   * Given the service entity
+   * Any certificate
+   * Remove the certificate for the service entity (or domain)
+   * Install conforming certificates 
+
+   **Keywords**:
+   * **Verb**:
+      Resolve,
+Remove,
+Install <br />
+   * **Noun**:
+      Service entity
+
+4. **Scenario**: Replace all TLS certificates with Issuer A in cluster C with TLS certificates with Issuer B
+   * Given the Cluster C
+   * Given the Issuer A
+   * Given the Issuer B
+   * Remove TLS certificates with Issuer A in Cluster C
+   * Install TLS certificates with Issuer B in Cluster C
+
+   **Keywords** 
+   * **Verb**:
+      Replace, 
+      Remove, 
+      Install <br />
+   * **Noun**:
+      Issuer, 
+Cluster,
+      Certificates 
+      
 ## Phase
 
 1. **Scenario**: List the current phase of lifecycle that a service entity is in
@@ -152,106 +249,7 @@ CA
 		Be/is/was/am/are…... <br />
    * **Noun**:
 		Identity <br />		
-   * **Pronoun**:
-	I 
 
-## Issuance
-
-1. **Scenario**: List all certificates issued by CA X.
-   * Given a CA called X.
-   * If a certificate is issued by X.
-   * Then list it down
-
-   **Keywords**: 
-   * **Verbs**:
-		List <br />
-   * **Noun**:
-		Certificates,
-		CA
-
-2. **Scenario**: List all approved (trusted) CAs. 
-   * Given the list of CAs
-   * If a CA is approved
-   * Then list it down
-
-   **Keywords**: 
-   * **Verb**:
-	List <br />
-   * **Noun**:
-	CA, adjective: approved/trusted: CA is a certificate authority; it issues certificates to clients.
-
-3. **Scenario**: List all TLS certificates in clusters A, B, and C with a private issuer.
-   * Given cluster A, cluster B, and cluster C
-   * Given a private issuer
-   * Get all TLS certificates 
-
-   **Keywords**: 
-   * **Verb**:
-		List <br />
-   * **Noun**:
-		TLS Certificate, 
-		Cluster, 
-		Private CA
-
-## Replacement
-
-1. **Scenario**: Resolve self-signed certificates for a service entity
-   * If certificate is self-signed
-   * Remove the certificate for the service entity
-   * Install legitimate certificates
-
-   **Keywords**: 
-   * **Verb**:
-		Resolve, 
-		Remove,
-		Install <br />
-   * **Noun**:
-		Service entity
-
-2. **Scenario**: Resolve certificates issued by CA X from service entities
-   * Given the CA X
-   * Remove certificates issued by CA X
-   * Install other legitimate certificates issued by CA that’s not X
-
-   **Keywords**: 
-   * **Verb**: 
-		Resolve,
-		Remove,
-		Install <br />
-   * **Noun**:
-		Service entity,
-		CA
-
-3. **Scenario**: Resolve (nonconforming) certificates for a service entity
-   * Given the service entity
-   * Any certificate
-   * Remove the certificate for the service entity (or domain)
-   * Install conforming certificates 
-
-   **Keywords**:
-   * **Verb**:
-		Resolve,
-Remove,
-Install <br />
-   * **Noun**:
-		Service entity
-
-4. **Scenario**: Replace all TLS certificates with Issuer A in cluster C with TLS certificates with Issuer B
-   * Given the Cluster C
-   * Given the Issuer A
-   * Given the Issuer B
-   * Remove TLS certificates with Issuer A in Cluster C
-   * Install TLS certificates with Issuer B in Cluster C
-
-   **Keywords** 
-   * **Verb**:
-		Replace, 
-		Remove, 
-		Install <br />
-   * **Noun**:
-		Issuer, 
-Cluster,
-		Certificates 
 
 # Certificate Authorization Scenarios
 

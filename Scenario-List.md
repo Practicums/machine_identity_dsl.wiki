@@ -1,43 +1,276 @@
-# Glossary Lists
+# Certificate Lifecycle Scenarios
+## Issuance
 
-## Nouns
+1. **Scenario**: List all certificates issued by CA X.
+   * Given a CA called X.
+   * If a certificate is issued by X.
+   * Then list it down
 
-| Name                       | Value                                                                                                                            | Synonyms             | Mentioned in                                                                                              |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------- |
-| Machine Identity           | TLS, SSH, Code signing                                                                                                           |                      | Expiration #1                                                                                             |
-| Certificate                | Indicating digital certificates such as X.509.                                                                                   | Digital certificate, | Most scenarios                                                                                            |
-| Domain                     | An individual, organization, environment or department running their own independent machine identity lifecycle infrastructure   | Environment          | Installation #3, Ownership #1                                                                             |
-| Service Entity             | Indicating services provider such as virtual machines, microservices, processes, domain, etc., that may own or use a certificate | Service Endpoint,    | Renewal #1 & #2, Installation #2, Replacement #1 & #2 & #3, Phase #1, Certificate Authorization Scenarios |
-| Workload                   | An application, service, or a specific amount of work runs on a cloud resource                                                   |                      | Installation #2                                                                                           |
-| Certificate Authority (CA) | CAs are entities that are tasked with issuing certificates to clients.                                                           | CA                   | Issuance #1 & #2 & #3, Expiration #2, Replacement #2, Ownership #2                                        |
-| Phase                      | Possible phase of a lifecycle in order (Invalid, Failed, Request, Issuance, Installation, Renewals, Replacements, Expiration)    | Stage                | Expiration #2, Installation #3, Phase #1                                                                  |
-| Lifecycle                  | If the identity has passed a phase in a lifecycle, it has finished that phase and the ones before as well.                       |                      | Expiration #2, Installation #3, Phase #1                                                                  |
-| Pod                        | The most basic deploying Kubernetes unit.                                                                                        | unit                 | Renewal #3, Installation #1                                                                               |
-| Service                    | A logical abstraction referring to a group of pods working together to provide a service in Kubernetes.                          | job                  | Installation #1                                                                                           |
-| Namespace                  | A namespace provides an environment to isolate groups of resources within a single Kubernetes cluster                            | environment          | Installation #1                                                                                           |
-| TLS Certificate            | A TLS certificate is a digital certificate that is used to provide security to the                                               |                      | Renewal #3, Installation #1, Replacement #4                                                               |
+   **Keywords**: 
+   * **Verbs**:
+      List <br />
+   * **Noun**:
+      Certificates,
+      CA
 
-## Verbs
+2. **Scenario**: List all approved (trusted) CAs. 
+   * Given the list of CAs
+   * If a CA is approved
+   * Then list it down
 
-| Name      | Value                                                                                                                                               | Synonyms                                                          | Mentioned in      |
-| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------- |
-| Resolve   | Remove non- conforming certificates and Install conforming certificates - (System needs to more sophisticated and better defined to implement this) | Fix                                                               | Replacement #1 & #2 & #3    |
-| Install   | Set up conforming certificates for corresponding entities.                                                                                          | Setup, Create                                                     | Installation #2 & #3, Replacement #1 & #2 & #3 & #4    |
-| Remove    | Detach the list of non-conforming certificates owned by an entity/domain                                                                            | Delete, Get rid of, Withdraw, Discard, Abolish, Remediate, Revoke | Replacement #1 & #2 & #3 & #4                  |
-| Renew     | Updating the certificates.                                                                                                                          | Update, Refresh                                                   | Renewal #1 & #2 & #3                  |
-| Finish    | In lifecycle, if identity is in any phase after the installation phase, then it said to have finished the installation phase                        | Complete,                                                         | Installation #3                  |
-| Check     | Check if the corresponding entity has valid attributes                                                                                              | Verify                                                            | Renewal #3                  |
-| Get       | Fetch the corresponding details                                                                                                                     | Fetch, List, What are, Who are, Can I have                        | Renewal #3                  |
-| List      | Output the corresponding information in the form of a list.                                                                                         | Showcase                                                          | Issuance #1 & #2 & #3, Installation #3, Phase #1, Ownership #1 & #2 |
-| Expire    | Going past the expiration date; becoming outdated.                                                                                                  | invalidate                                                        | Expiration #1 & #2                  |
-| Allow   | Grant the access or operation                                                                                                                       | accept                                                            | Certificate Authorization Scenarios #1                  |
-| Deny      | Reject the access or operation                                                                                                                      | Reject                                                            | Certificate Authorization Scenarios #2                  |
-| Access    | The ability to conduct operations on targeted entity e.g. read                                                                                      | Visit                                                             | Certificate Authorization Scenarios #1 & #2             |
-| Provision | Apply and install                                                                                                                                   | Provide                                                           | Installation #1                  |
+   **Keywords**: 
+   * **Verb**:
+   List <br />
+   * **Noun**:
+   CA, adjective: approved/trusted: CA is a certificate authority; it issues certificates to clients.
 
-## Adjectives/Constraints
+3. **Scenario**: List all TLS certificates in clusters A, B, and C with a private issuer.
+   * Given cluster A, cluster B, and cluster C
+   * Given a private issuer
+   * Get all TLS certificates 
 
-| Name           | Value                                                                                                                                         | Synonyms | Mentioned in      |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------------- |
-| Non-conforming | Refers to invalid certificates such as expired certificates, certificates from not recognized issuers, CAs, etc. or if the CA is compromised. | Invalid  | Replacement #3                  |
-| Approved       | Agreed upon and set as satisfactory                                                                                                           | Valid    | Issuance #2                  |
+   **Keywords**: 
+   * **Verb**:
+      List <br />
+   * **Noun**:
+      TLS Certificate, 
+      Cluster, 
+      Private CA
+
+## Expiration
+
+
+1. **Scenario**: List certificates that are due to expire
+   * Given the date is MM/DD/YY
+   * If the machine identities expire in X days
+   * Then list the certificates
+
+   **Keywords**: 
+   * **Verb**: Expire, List <br/>
+   * **Noun**: Certificate, Machine Identity
+
+2. **Scenario**: Expire certificates that have invalid CA X
+   * Given the CA of a certificate is X
+   * If phase of the certificate is not Expired
+   * Update the lifecycle phase to Expired
+
+   **Keywords**: 
+   * **Verb**: List <br/>
+   * **Noun**: Certificate, CA, lifecycle
+
+## Renewal
+
+1. **Scenario**: Renew certificates for a service entity 
+   * Given the service entity
+   * Given the new certificate
+   * Then renew the service entity with new certificate
+
+   **Keywords**:
+   * **Verb**: Renew <br />
+   * **Noun**: Service Entity, Certificates
+
+2. **Scenario**: List all certificates that have recently been renewed
+   * Given the service entity
+   * A list of certificates that have been renewed within a specific time period
+
+   **Keywords**: 
+   * **Verb**: Renew <br />
+   * **Noun**: Service Entity, Certificates
+
+3. **Scenario**: Renew TLS certificates on all pods that are part of microservice M
+   * Given the microservice M
+   * Get all pods for microservice M
+   * Check for certificates of each pod P from list that need renewal
+   * Renew the TLS certificate of pod P
+
+   **Keywords**: 
+   * **Verb**:
+	Renew,
+	Check,
+	Get <br />
+   * **Noun**:
+	Microservice,
+	Pod, TLS Certificate
+
+
+## Installation
+
+1. **Scenario**: Provision TLS certificates to all pods and services in namespace N
+   * Given a namespace N
+   * For each service S in N
+   * For each pod P in S
+   * Provide a TLS certificate to P
+   * Provide a TLS certificate to S
+
+   **Keywords**: 
+   * **Verb**:
+Provide,
+Provision <br />
+   * **Noun**:
+Namespace,
+Pod,
+Service,
+TLS certificate
+	
+2. **Scenario**: Install a new certificate for newly created service entity
+   * Given the newly created workload identity is X
+   * Install certificate for X workload
+
+   **Keywords**: 
+   * **Verb**:
+	Install <br />
+   * **Noun**: 
+	Service Entity
+
+3. **Scenario**: List all identities of a specific domain where the certificates have finished the installation phase of the lifecycle.
+   * Given the trust domain is X
+   * If current phase of the identity is after installation
+   * Then list it down
+
+   **Keywords**:
+   * **Verb**:
+		List,
+		Finish <br />
+   * **Noun**:
+		Certificate,
+		Domain,
+		Identity,
+		Phase,
+		Lifecycle
+
+## Replacement
+
+1. **Scenario**: Resolve self-signed certificates for a service entity
+   * If certificate is self-signed
+   * Remove the certificate for the service entity
+   * Install legitimate certificates
+
+   **Keywords**: 
+   * **Verb**:
+      Resolve, 
+      Remove,
+      Install <br />
+   * **Noun**:
+      Service entity
+
+2. **Scenario**: Resolve certificates issued by CA X from service entities
+   * Given the CA X
+   * Remove certificates issued by CA X
+   * Install other legitimate certificates issued by CA that’s not X
+
+   **Keywords**: 
+   * **Verb**: 
+      Resolve,
+      Remove,
+      Install <br />
+   * **Noun**:
+      Service entity,
+      CA
+
+3. **Scenario**: Resolve (Non-conforming) certificates for a service entity
+   * Given the service entity
+   * Any certificate
+   * Remove the certificate for the service entity (or domain)
+   * Install conforming certificates 
+
+   **Keywords**:
+   * **Verb**:
+      Resolve,
+Remove,
+Install <br />
+   * **Noun**:
+      Service entity
+
+4. **Scenario**: Replace all TLS certificates with Issuer A in cluster C with TLS certificates with Issuer B
+   * Given the Cluster C
+   * Given the Issuer A
+   * Given the Issuer B
+   * Remove TLS certificates with Issuer A in Cluster C
+   * Install TLS certificates with Issuer B in Cluster C
+
+   **Keywords** 
+   * **Verb**:
+      Replace, 
+      Remove, 
+      Install <br />
+   * **Noun**:
+      Issuer, 
+Cluster,
+      Certificates 
+
+## Phase
+
+1. **Scenario**: List the current phase of lifecycle that a service entity is in
+   * Given the service entity is X
+   * List current phase of lifecycle
+
+   **Keywords**: 
+   * **Verb**:
+		List <br />
+   * **Noun**:
+		Certificate,
+		Service entity,
+		Phase,
+		Lifecycle
+
+## Ownership
+
+1. **Scenario**: List certificates owned by a specific domain
+   * Given the trust domain is X
+   * Then list every certificate in the X trust domain
+   
+   **Keywords**: 
+   * **Verb**:
+		Owned,
+		List <br />
+   * **Noun**:
+		Certificates,		
+Domain
+
+2. **Scenario**: List certificates issued by a specific CA
+   * Given the specific CA is X 
+   * List all certificates issued by this CA 
+   
+   **Keywords**: 
+   * **Verb**:
+		Issued,
+		List <br />
+   * **Noun**:
+		Certificates,		
+CA 
+
+
+3. **Scenario**: What is my identity/ am I? 
+   * Given the pronoun 
+   * Provide the current machine’s identity 
+
+   **Keywords**: 
+   * **Verb**:
+		Be/is/was/am/are…... <br />
+   * **Noun**:
+		Identity <br />		
+
+
+# Certificate Authorization Scenarios
+
+1. **Scenarios**: Allow A to access B
+   * Given the service entity A and B
+   * Allow traffic from A to B
+
+   **Keywords**: 
+   * **Verb**: 
+	Allow,
+		Access <br />
+   * **Noun**: 
+		Service Entity
+
+2. **Scenarios**: Deny A to access B
+   * Given the service entity A and B
+   * Deny traffic from A to B
+
+   **Keywords**: 
+   * **Verb**:
+		Deny,
+		Access <br />
+   * **Noun**:
+		Service Entity 
